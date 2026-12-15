@@ -42,6 +42,68 @@ const typingIndicator =
 
 
 /* ================================
+   THEME (DARK / LIGHT)
+================================ */
+
+const THEME_KEY = "flowtalk-theme";
+
+const themeToggles =
+    document.querySelectorAll(".theme-toggle");
+
+function currentTheme() {
+
+    return document.documentElement
+        .getAttribute("data-theme") === "light"
+        ? "light"
+        : "dark";
+}
+
+function applyTheme(theme) {
+
+    document.documentElement
+        .setAttribute("data-theme", theme);
+
+    // The icon shows the theme you will switch to
+    const next =
+        theme === "dark" ? "light" : "dark";
+
+    themeToggles.forEach(function (button) {
+
+        button.textContent =
+            theme === "dark" ? "☀" : "🌙";
+
+        button.title =
+            `Switch to ${next} mode`;
+
+        button.setAttribute(
+            "aria-label",
+            `Switch to ${next} mode`
+        );
+    });
+
+    try {
+        localStorage.setItem(THEME_KEY, theme);
+    } catch (e) {
+        // Storage unavailable: theme still applies for this visit
+    }
+}
+
+themeToggles.forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+        applyTheme(
+            currentTheme() === "dark"
+                ? "light"
+                : "dark"
+        );
+    });
+});
+
+applyTheme(currentTheme());
+
+
+/* ================================
    JOIN BUTTON
 ================================ */
 
